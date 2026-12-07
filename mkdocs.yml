@@ -11,7 +11,7 @@ theme:
   custom_dir: overrides
   language: zh
   font: false
-  favicon: assets/favicon.svg
+  favicon: https://avatars.githubusercontent.com/u/116730309?s=400&u=b51b2289d2cda32adb565513ab286cda4d84a9a9&v=4
   features:
     - content.code.copy
     - content.code.select
