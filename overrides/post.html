@@ -1,0 +1,82 @@
+{% extends "main.html" %}
+{% set profile = config.extra.profile %}
+{% set license = config.extra.license %}
+
+{% block container %}
+<div class="post-layout{% if not page.toc %} post-layout--plain{% endif %}">
+  <article class="post">
+    <header class="post-header">
+      <a class="post-back" href="{{ 'blog/' | url }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 18-6-6 6-6"></path></svg>
+        <span>All posts</span>
+      </a>
+
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% if page.meta.description %}<p class="post-description">{{ page.meta.description }}</p>{% endif %}
+
+      <div class="post-meta">
+        <time datetime="{{ page.meta.date_iso }}">{{ page.meta.date_display }}</time>
+        <span class="post-meta__dot" aria-hidden="true">·</span>
+        <span>{{ page.meta.reading_time }} min read</span>
+        {% if page.meta.tags %}
+          <span class="post-meta__dot" aria-hidden="true">·</span>
+          <span class="post-meta__tags">
+            {% for tag in page.meta.tags %}
+              <a class="tag" href="{{ 'blog/' | url }}?tag={{ tag | urlencode }}">{{ tag }}</a>
+            {% endfor %}
+          </span>
+        {% endif %}
+        <button class="copy-link" id="copy-link" type="button" aria-label="复制本文链接">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L11 5"></path><path d="M14 11a5 5 0 0 0-7.07 0L4.81 13.1a5 5 0 0 0 7.07 7.07L13 19"></path></svg>
+          <span>Copy link</span>
+        </button>
+      </div>
+
+      {% if page.toc %}
+        <details class="toc-mobile">
+          <summary>目录</summary>
+          <nav class="toc-mobile__nav">
+            {% for item in page.toc %}
+              <a href="{{ item.url }}">{{ item.title }}</a>
+              {% for child in item.children %}
+                <a class="toc-mobile__sub" href="{{ child.url }}">{{ child.title }}</a>
+              {% endfor %}
+            {% endfor %}
+          </nav>
+        </details>
+      {% endif %}
+    </header>
+
+    <div class="post-body md-typeset">
+      {{ page.content }}
+    </div>
+
+    <footer class="post-footer">
+      <p class="post-license">
+        © {{ page.meta.year }} {{ profile.name }} · 除非另有说明，本文采用
+        <a href="{{ license.url }}" target="_blank" rel="noopener license">{{ license.name }}</a>
+        许可协议，转载请注明出处。
+      </p>
+
+      {% if newer_post or older_post %}
+        <nav class="post-nav" aria-label="文章导航">
+          {% if newer_post %}
+            <a class="post-nav__item post-nav__item--newer" href="{{ newer_post.url | url }}">
+              <span class="post-nav__label">← Newer</span>
+              <span class="post-nav__title">{{ newer_post.title }}</span>
+            </a>
+          {% endif %}
+          {% if older_post %}
+            <a class="post-nav__item post-nav__item--older" href="{{ older_post.url | url }}">
+              <span class="post-nav__label">Older →</span>
+              <span class="post-nav__title">{{ older_post.title }}</span>
+            </a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    </footer>
+  </article>
+
+  {% include "partials/toc.html" %}
+</div>
+{% endblock %}

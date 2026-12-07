@@ -1,0 +1,81 @@
+{% extends "main.html" %}
+{% set profile = config.extra.profile %}
+
+{% block container %}
+<div class="page page--blog">
+  <header class="page-header">
+    <p class="eyebrow">WRITING</p>
+    <h1 class="page-title">{{ page.title }}</h1>
+    {% if page.content %}<div class="page-header__intro">{{ page.content }}</div>{% endif %}
+    <p class="page-header__meta">{{ config.extra.post_count }} posts · 不定期更新</p>
+  </header>
+
+  <div class="blog-layout">
+    <section class="blog-main" aria-label="文章列表">
+      <div class="blog-toolbar">
+        <span class="blog-toolbar__count" id="blog-count" aria-live="polite">Showing all {{ config.extra.post_count }} posts</span>
+        <button class="clear-filter" id="clear-tag" type="button" hidden>Clear filter ×</button>
+      </div>
+
+      {% if config.extra.posts %}
+        {% for group in config.extra.posts_by_year %}
+          <div class="post-year" data-year-group>
+            <h2 class="post-year__title">{{ group.year }}</h2>
+            <ul class="post-list post-list--detailed">
+              {% for post in group.posts %}
+                <li class="post-item" data-tags="{{ post.tags | join('|') }}">
+                  <a class="post-card post-card--detailed" href="{{ post.url | url }}">
+                    <div class="post-card__top">
+                      <time class="post-card__date" datetime="{{ post.date_iso }}">{{ post.date_display }}</time>
+                      <span class="post-card__reading">{{ post.reading_time }} min</span>
+                    </div>
+                    <h3 class="post-card__heading">{{ post.title }}</h3>
+                    {% if post.description %}<p class="post-card__desc">{{ post.description }}</p>{% endif %}
+                    <div class="post-card__bottom">
+                      <div class="post-card__tags">
+                        {% for tag in post.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+                      </div>
+                      <svg class="post-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                    </div>
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="muted">还没有文章。在 <code>docs/blog/</code> 中新建 Markdown 文件即可开始。</p>
+      {% endif %}
+    </section>
+
+    <aside class="blog-side">
+      {% if config.extra.tag_counts %}
+        <section class="side-card">
+          <h2 class="side-card__title">Tags</h2>
+          <div class="tag-cloud">
+            {% for tag in config.extra.tag_counts %}
+              <button class="tag tag--filter" type="button" data-tag="{{ tag.name }}" aria-pressed="false">
+                <span>{{ tag.name }}</span>
+                <span class="tag__count">{{ tag.count }}</span>
+              </button>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      <section class="side-card">
+        <h2 class="side-card__title">About</h2>
+        <div class="side-profile">
+          <img class="side-profile__avatar" src="{{ profile.avatar | url }}" alt="" width="44" height="44">
+          <div>
+            <p class="side-profile__name">{{ profile.name }}</p>
+            <p class="side-profile__tagline">{{ profile.tagline }}</p>
+          </div>
+        </div>
+        <p class="side-card__text">这里记录项目、学习笔记和一些零散的想法。</p>
+        <a class="text-link" href="{{ 'about/' | url }}">More about me →</a>
+      </section>
+    </aside>
+  </div>
+</div>
+{% endblock %}

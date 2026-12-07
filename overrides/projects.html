@@ -1,0 +1,46 @@
+{% extends "main.html" %}
+{% set projects = config.extra.projects %}
+
+{% block container %}
+<div class="page page--projects">
+  <header class="page-header">
+    <p class="eyebrow">SELECTED WORK</p>
+    <h1 class="page-title">{{ page.title }}</h1>
+    {% if page.content %}<div class="page-header__intro">{{ page.content }}</div>{% endif %}
+  </header>
+
+  {% if projects %}
+    <div class="project-grid">
+      {% for project in projects %}
+        <a class="project-card" href="{{ project.url or '#' }}"{% if project.url %} target="_blank" rel="noopener"{% endif %}>
+          <div class="project-card__top">
+            <span class="project-card__index">{{ '%02d' | format(loop.index) }}</span>
+            {% if project.year %}<span class="project-card__year">{{ project.year }}</span>{% endif %}
+          </div>
+          <h2 class="project-card__title">{{ project.name }}</h2>
+          <p class="project-card__desc">{{ project.description }}</p>
+          <div class="project-card__footer">
+            <div class="project-card__tags">
+              {% if project.tags %}
+                {% for tag in project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+              {% endif %}
+            </div>
+            <svg class="project-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">还没有项目。在 <code>mkdocs.yml</code> 的 <code>extra.projects</code> 中添加即可。</p>
+  {% endif %}
+
+  {% if config.extra.profile.github %}
+    <div class="page-footer-link">
+      <a class="pill" href="{{ config.extra.profile.github }}" target="_blank" rel="noopener">
+        <span>More on GitHub</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+      </a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

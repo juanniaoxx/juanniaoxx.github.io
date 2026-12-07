@@ -1,0 +1,13 @@
+{% extends "main.html" %}
+
+{% block container %}
+<div class="not-found">
+  <p class="eyebrow">404</p>
+  <h1>这个页面不存在</h1>
+  <p>它可能被移动了，或者链接写错了。要不要从首页重新开始？</p>
+  <a class="pill" href="{{ nav.homepage.url | url }}">
+    <span>Back home</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+  </a>
+</div>
+{% endblock %}

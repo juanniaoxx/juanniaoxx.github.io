@@ -1,0 +1,19 @@
+{% extends "main.html" %}
+
+{% block container %}
+<div class="post-layout{% if not page.toc %} post-layout--plain{% endif %}">
+  <article class="post">
+    <header class="post-header post-header--page">
+      <p class="eyebrow">ABOUT</p>
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% if page.meta.description %}<p class="post-description">{{ page.meta.description }}</p>{% endif %}
+    </header>
+
+    <div class="post-body md-typeset">
+      {{ page.content }}
+    </div>
+  </article>
+
+  {% include "partials/toc.html" %}
+</div>
+{% endblock %}

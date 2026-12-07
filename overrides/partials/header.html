@@ -1,0 +1,36 @@
+{% set profile = config.extra.profile %}
+{% set current = page.url | default('') %}
+<header class="site-header md-header" data-md-component="header">
+  <div class="site-header__inner">
+    <a class="site-brand" href="{{ nav.homepage.url | url }}" aria-label="{{ config.site_name }} · 首页">
+      <span class="site-brand__dot" aria-hidden="true"></span>
+      <span>{{ config.site_name }}</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a class="site-nav__link site-nav__link--home{% if page.is_homepage %} is-active{% endif %}" href="{{ nav.homepage.url | url }}"{% if page.is_homepage %} aria-current="page"{% endif %}>Home</a>
+      <a class="site-nav__link{% if current.startswith('blog/') %} is-active{% endif %}" href="{{ 'blog/' | url }}"{% if current.startswith('blog/') %} aria-current="page"{% endif %}>Blog</a>
+      <a class="site-nav__link{% if current == 'projects/' %} is-active{% endif %}" href="{{ 'projects/' | url }}"{% if current == 'projects/' %} aria-current="page"{% endif %}>Projects</a>
+      <a class="site-nav__link{% if current == 'about/' %} is-active{% endif %}" href="{{ 'about/' | url }}"{% if current == 'about/' %} aria-current="page"{% endif %}>About</a>
+    </nav>
+
+    <div class="site-actions">
+      <a class="icon-button search-toggle{% if current == 'search/' %} is-active{% endif %}" href="{{ 'search/' | url }}" title="搜索" aria-label="搜索"{% if current == 'search/' %} aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+      </a>
+
+      {% if config.theme.palette and not config.theme.palette is mapping %}
+        {% include "partials/palette.html" %}
+      {% endif %}
+
+      <button class="icon-button menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="打开菜单">
+        <svg class="menu-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        <svg class="menu-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+{% if config.theme.palette and not config.theme.palette is mapping %}
+  {% include "partials/javascripts/palette.html" %}
+{% endif %}

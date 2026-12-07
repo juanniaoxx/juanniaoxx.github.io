@@ -1,0 +1,111 @@
+{% extends "main.html" %}
+{% set profile = config.extra.profile %}
+{% set latest = config.extra.posts[:config.extra.home_posts_count] %}
+
+{% block container %}
+<div class="home">
+  <section class="hero">
+    <div class="hero__avatar-ring">
+      <img class="hero__avatar" src="{{ profile.avatar | url }}" alt="{{ profile.name }} 的头像" width="112" height="112">
+    </div>
+    <h1 class="hero__name">{{ profile.name }}</h1>
+    <div class="hero__meta">
+      <span class="hero__meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
+        <span>{{ profile.location }}</span>
+      </span>
+      {% if profile.github %}
+        <a class="hero__meta-item hero__meta-link" href="{{ profile.github }}" target="_blank" rel="me noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      {% endif %}
+    </div>
+  </section>
+
+  <div class="home__sections">
+    <section class="home-section" style="--delay: 0.05s">
+      <h2 class="home-section__title">About</h2>
+      <div class="home-section__body">
+        {% if profile.tagline %}<p class="home-section__lead">{{ profile.tagline }}</p>{% endif %}
+        <div class="home-prose">{{ page.content }}</div>
+        <div class="home-section__more">
+          <a class="pill" href="{{ 'about/' | url }}">
+            <span>More about me</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" style="--delay: 0.1s">
+      <h2 class="home-section__title">Posts</h2>
+      <div class="home-section__body">
+        {% if latest %}
+          <ul class="post-list">
+            {% for post in latest %}
+              <li>
+                <a class="post-card" href="{{ post.url | url }}">
+                  <time class="post-card__date" datetime="{{ post.date_iso }}">{{ post.date_display }}</time>
+                  <span class="post-card__title">{{ post.title }}</span>
+                  <svg class="post-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+          <div class="home-section__more">
+            <a class="pill" href="{{ 'blog/' | url }}">
+              <span>More posts</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+            </a>
+          </div>
+        {% else %}
+          <p class="muted">还没有文章。在 <code>docs/blog/</code> 里新建一个 Markdown 文件就会出现在这里。</p>
+        {% endif %}
+      </div>
+    </section>
+
+    {% if config.extra.education %}
+      <section class="home-section" style="--delay: 0.15s">
+        <h2 class="home-section__title">Education</h2>
+        <div class="home-section__body">
+          <div class="edu-list">
+            {% for item in config.extra.education %}
+              {% if item.url %}<a class="edu-card" href="{{ item.url }}" target="_blank" rel="noopener">{% else %}<div class="edu-card">{% endif %}
+                <div class="edu-card__main">
+                  <h3 class="edu-card__school">{{ item.school }}</h3>
+                  {% if item.degree %}<p class="edu-card__degree">{{ item.degree }}</p>{% endif %}
+                  {% if item.period %}<p class="edu-card__period">{{ item.period }}</p>{% endif %}
+                </div>
+                {% if item.logo %}
+                  <img class="edu-card__logo" src="{{ item.logo | url }}" alt="" loading="lazy">
+                {% else %}
+                  <svg class="edu-card__mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.2 5.8 4.2 8.8 10 10-5.8 1.2-8.8 4.2-10 10-1.2-5.8-4.2-8.8-10-10 5.8-1.2 8.8-4.2 10-10Z"/></svg>
+                {% endif %}
+              {% if item.url %}</a>{% else %}</div>{% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    {% endif %}
+
+    {% if config.extra.skills %}
+      <section class="home-section" style="--delay: 0.2s">
+        <h2 class="home-section__title">Skills</h2>
+        <div class="home-section__body">
+          <div class="skill-list">
+            {% for group in config.extra.skills %}
+              <div class="skill-row">
+                <h3 class="skill-row__name">{{ group.name }}</h3>
+                <ul class="chips">
+                  {% for item in group["items"] %}<li class="chip">{{ item }}</li>{% endfor %}
+                </ul>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

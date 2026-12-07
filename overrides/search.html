@@ -1,0 +1,33 @@
+{% extends "main.html" %}
+
+{% block container %}
+<div class="page page--search">
+  <header class="page-header">
+    <p class="eyebrow">SEARCH</p>
+    <h1 class="page-title">Search</h1>
+    <p class="page-header__intro">搜索文章、项目和页面。中文和英文都可以。</p>
+  </header>
+
+  <div class="search-page" role="search">
+    <label class="search-field" for="site-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+      <input id="site-search" type="search" placeholder="输入关键词…" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="搜索站点">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+
+    <p class="search-page__meta" id="search-meta" aria-live="polite">输入关键词开始搜索</p>
+
+    <div class="search-results" id="search-results"
+         data-index="{{ base_url }}/search-index.json"
+         data-base="{{ base_url }}/"></div>
+
+    <div class="search-page__hints" id="search-hints">
+      <span>试试</span>
+      <button type="button" data-query="MkDocs">MkDocs</button>
+      <button type="button" data-query="GitHub Pages">GitHub Pages</button>
+      <button type="button" data-query="排版">排版</button>
+      <button type="button" data-query="项目">项目</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,150 @@
+# ---------------------------------------------------------------------------
+# 站点基础信息：把这里改成你自己的
+# ---------------------------------------------------------------------------
+site_name: WearyBird
+site_url: https://juanniaoxx.github.io/
+site_description: WearyBird 的个人主页、项目与博客。
+site_author: WearyBird
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: zh
+  font: false
+  favicon: assets/favicon.svg
+  features:
+    - content.code.copy
+    - content.code.select
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: black
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: blue
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到浅色模式
+
+nav:
+  - Home: index.md
+  - Blog: blog/index.md
+  - Projects: projects.md
+  - About: about.md
+  - Search: search.md
+
+# 不使用 Material 自带的搜索插件：/search/ 页面使用 hooks.py 生成的纯文本索引
+plugins: []
+
+hooks:
+  - hooks.py
+
+validation:
+  nav:
+    omitted_files: ignore
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.betterem
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: false
+  - pymdownx.tilde
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/extra.js
+
+# ---------------------------------------------------------------------------
+# 个人信息：首页、页脚、About 都从这里取数据
+# ---------------------------------------------------------------------------
+extra:
+  profile:
+    name: WearyBird
+    tagline: 偶尔写点东西
+    location: Shanghai
+    github: https://github.com/juanniaoxx
+    email: 1849567478@qq.com
+    avatar: https://avatars.githubusercontent.com/u/116730309?s=400&u=b51b2289d2cda32adb565513ab286cda4d84a9a9&v=4
+
+  # 首页最多展示几篇最新文章
+  home_posts_count: 5
+
+  # 文章默认版权协议（显示在每篇文章底部）
+  license:
+    name: CC BY-NC-SA 4.0
+    url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+  # 首页 Education 区块：按需增删
+  education:
+    - school: 上海大学
+      degree: 本科 · 机械设计制造及其自动化
+      period: 2021 — 2027
+      url: "https://www.shu.edu.cn/"
+      logo: "https://www.shu.edu.cn/images/logo.svg"
+
+  # 首页 Skills 区块：按需增删
+  skills:
+    - name: Web
+      items: [HTML, CSS, JavaScript]
+    - name: Programming
+      items: [C++, Go, SQL]
+    - name: Tools
+      items: [Git, Linux, Docker, VS Code, Figma]
+    - name: Other
+      items: [Markdown, LaTeX, Photoshop]
+
+  
+  projects:
+    - name: CMU15445-Project
+      year: "2026"
+      description: 自学CMU15445并完成对应课程项目
+      url: xxx
+      tags: [未完成(❌), 数据库, 现代Cpp(C++17)]
+    - name: 单机内存KV存储
+      year: "2026-2027"
+      description: "用 C++20 从零实现的单机内存 KV 内核,把过期, 淘汰,WAL做成可替换策略,
+      并用同一套压测量化每次替换的 p99、RSS 和丢数据代价"
+      url: xxx
+      tags: [未完成❌, epoll, WAL, LRU, crash-recovery]
+    - name: 一些学习笔记
+      year: "长期"
+      description: 学习过程中的一些记录
+      url: https://juanniaoxx.github.io/CS-Learn/
+      tags: [CS学习]
+
